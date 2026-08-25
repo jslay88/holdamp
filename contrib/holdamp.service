@@ -1,0 +1,14 @@
+[Unit]
+Description=holdamp Cursor waiting-music tray
+Wants=cliamp.service
+After=cliamp.service graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/holdamp
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
